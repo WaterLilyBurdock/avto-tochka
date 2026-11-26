@@ -2,20 +2,19 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const header = document.querySelector('.header');
+  const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+  const allowMotion = !prefersReducedMotion && isDesktop && typeof gsap !== 'undefined';
   const progressBar = document.querySelector('.scroll-progress');
 
-  /* Плавающий мобильный док (как в портфолио) */
+  /* Мобильная навигация со скользящей пилюлей */
   const mobNav = document.getElementById('mobNav');
   const mobItems = [...document.querySelectorAll('.mob-nav__item')];
   const mobPill = document.getElementById('mobNavPill');
-  const mobProgress = document.getElementById('mobNavProgress');
 
   const moveMobPill = (item) => {
     if (!item || !mobPill || !mobNav || !item.offsetWidth) return;
     mobPill.style.width = `${item.offsetWidth}px`;
     mobPill.style.transform = `translateX(${item.offsetLeft}px)`;
-    if (item.dataset.accent) mobNav.style.setProperty('--dock-accent', item.dataset.accent);
   };
 
   const setActiveMob = (sectionId) => {
@@ -38,12 +37,12 @@
     document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
   }
 
+  /* Прогресс-бар прокрутки */
   const onScroll = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 36);
+    if (!progressBar) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-    if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
-    if (mobProgress) mobProgress.style.transform = `scaleX(${ratio})`;
+    progressBar.style.transform = `scaleX(${ratio})`;
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -54,11 +53,11 @@
       if (img.dataset.fb) return;
       img.dataset.fb = '1';
       const label = encodeURIComponent(img.dataset.fallback || 'АВТО ТОЧКА');
-      img.src = `data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23141821"/><text x="48" y="310" fill="%234ADE80" font-family="sans-serif" font-size="38" font-weight="700">${label}</text></svg>`;
+      img.src = `data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23181B21"/><text x="48" y="310" fill="%23F4F5F7" font-family="sans-serif" font-size="38" font-weight="700">${label}</text></svg>`;
     });
   });
 
-  /* Фильтрация и поиск по библиотеке машин */
+  /* Фильтрация и поиск по каталогу */
   const filterBtns = document.querySelectorAll('#carFilters .pill');
   const searchInput = document.getElementById('carSearch');
   const cards = document.querySelectorAll('.car-card');
@@ -74,8 +73,12 @@
       c.classList.toggle('is-hidden', !show);
       if (show) visible.push(c);
     });
-    if (!prefersReducedMotion && typeof gsap !== 'undefined' && visible.length) {
-      gsap.fromTo(visible, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.04, overwrite: 'auto', clearProps: 'transform' });
+    if (allowMotion && visible.length) {
+      gsap.fromTo(
+        visible,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.35, stagger: 0.03, ease: 'power2.out', overwrite: 'auto', clearProps: 'transform' }
+      );
     }
   };
 
@@ -90,6 +93,7 @@
 
   /* Модальное окно автомобиля */
   const modal = document.getElementById('carModal');
+  const modalBox = modal?.querySelector('.car-modal__box');
   const modalImg = document.getElementById('carModalImg');
   const modalTitle = document.getElementById('carModalTitle');
   const modalDesc = document.getElementById('carModalDesc');
@@ -121,8 +125,9 @@
       fillCarModal(idx);
       modal?.classList.add('is-open');
       modal?.setAttribute('aria-hidden', 'false');
-      if (!prefersReducedMotion && typeof gsap !== 'undefined') {
-        gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.25 });
+      if (allowMotion && modal) {
+        gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.22 });
+        if (modalBox) gsap.fromTo(modalBox, { y: 16, scale: 0.97 }, { y: 0, scale: 1, duration: 0.28, ease: 'power3.out' });
       } else if (modal) {
         modal.style.opacity = '1';
       }
@@ -145,46 +150,164 @@
     if (e.key === 'ArrowRight') fillCarModal(activeCarIdx + 1);
   });
 
-  /* GSAP + ScrollTrigger */
+  /* Минималистичная motion-графика */
   if (prefersReducedMotion || typeof gsap === 'undefined') return;
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.fromTo('.word', { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.1, ease: 'power4.out' });
-
-  gsap.to('.parallax-bg', {
-    yPercent: 14,
-    ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-  });
-
-  gsap.utils.toArray('.reveal').forEach((el) => {
-    gsap.fromTo(
-      el,
-      { opacity: 0, y: 22 },
-      { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }
-    );
-  });
-
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.car-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
-        card.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
-      });
+  /* Мобильная версия: лёгкая тактильная motion-графика без тяжёлого SVG-фона */
+  if (!isDesktop) {
+    gsap.from('.hero__info > *', {
+      opacity: 0,
+      y: 12,
+      duration: 0.45,
+      stagger: 0.06,
+      ease: 'power2.out',
+      clearProps: 'transform',
     });
 
-    document.querySelectorAll('.magnetic').forEach((btn) => {
-      const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
-      const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        xTo((e.clientX - r.left - r.width / 2) * 0.2);
-        yTo((e.clientY - r.top - r.height / 2) * 0.2);
-      });
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
+    const mobTicker = document.getElementById('mobMotionTicker');
+    if (mobTicker) {
+      const mobPhrases = ['ВЫКУП ЗА 15 МИНУТ', 'ОБМЕН TRADE-IN', 'КРЕДИТ ПО 2 ДОКУМЕНТАМ', 'ДАЧНАЯ, 359'];
+      let mIdx = 0;
+      setInterval(() => {
+        mIdx = (mIdx + 1) % mobPhrases.length;
+        gsap.to(mobTicker, {
+          opacity: 0,
+          duration: 0.2,
+          onComplete: () => {
+            mobTicker.textContent = mobPhrases[mIdx];
+            gsap.to(mobTicker, { opacity: 1, duration: 0.25 });
+          },
+        });
+      }, 2600);
+    }
+
+    gsap.utils.toArray('.car-card, .feature-card').forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 14,
+        duration: 0.4,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
       });
     });
+    return;
   }
+
+  /* Появление контента первого экрана */
+  gsap.from('.hero__info > *', {
+    opacity: 0,
+    y: 18,
+    duration: 0.65,
+    stagger: 0.08,
+    ease: 'power3.out',
+    clearProps: 'transform',
+  });
+
+  gsap.from('.hero__motion', {
+    opacity: 0,
+    y: 20,
+    duration: 0.7,
+    ease: 'power3.out',
+    clearProps: 'transform',
+  });
+
+  /* Векторная отрисовка силуэта авто (draw-in) */
+  document.querySelectorAll('.m-body, .m-cabin, .m-chassis, .m-detail').forEach((path, i) => {
+    if (typeof path.getTotalLength !== 'function') return;
+    const len = path.getTotalLength();
+    gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(path, {
+      strokeDashoffset: 0,
+      duration: 1.15,
+      delay: 0.15 + i * 0.09,
+      ease: 'power2.out',
+    });
+  });
+
+  /* Непрерывная кинетика колёс, потока воздуха и разметки */
+  gsap.to('.m-spokes', {
+    rotation: 360,
+    transformOrigin: 'center center',
+    duration: 2.2,
+    repeat: -1,
+    ease: 'none',
+  });
+
+  gsap.to('.m-dash', {
+    x: -70,
+    opacity: 0.08,
+    duration: 1.1,
+    stagger: 0.15,
+    repeat: -1,
+    ease: 'none',
+  });
+
+  gsap.to('.m-air', {
+    x: -55,
+    opacity: 0,
+    duration: 1.5,
+    stagger: 0.25,
+    repeat: -1,
+    ease: 'power1.in',
+  });
+
+  gsap.to('.motion-car', {
+    y: -2.5,
+    duration: 1.4,
+    yoyo: true,
+    repeat: -1,
+    ease: 'sine.inOut',
+  });
+
+  /* Смена тикера статусов в motion-блоке */
+  const tickerEl = document.getElementById('motionTicker');
+  if (tickerEl) {
+    const phrases = ['ВЫКУП АВТО ЗА 15 МИНУТ', 'ОБМЕН TRADE-IN', 'КРЕДИТ ПО 2 ДОКУМЕНТАМ', 'УЛ. ДАЧНАЯ, 359'];
+    let pIdx = 0;
+    setInterval(() => {
+      pIdx = (pIdx + 1) % phrases.length;
+      gsap.to(tickerEl, {
+        opacity: 0,
+        y: -4,
+        duration: 0.22,
+        onComplete: () => {
+          tickerEl.textContent = phrases[pIdx];
+          gsap.fromTo(tickerEl, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.26 });
+        },
+      });
+    }, 2800);
+  }
+
+  /* ScrollTrigger анимации секций */
+  gsap.from('.car-card', {
+    opacity: 0,
+    y: 22,
+    duration: 0.55,
+    stagger: 0.055,
+    ease: 'power3.out',
+    clearProps: 'transform',
+    scrollTrigger: { trigger: '.cars-grid', start: 'top 88%', once: true },
+  });
+
+  gsap.from('.feature-card', {
+    opacity: 0,
+    y: 20,
+    duration: 0.55,
+    stagger: 0.09,
+    ease: 'power3.out',
+    clearProps: 'transform',
+    scrollTrigger: { trigger: '.features-grid', start: 'top 88%', once: true },
+  });
+
+  gsap.from('.map-grid > *', {
+    opacity: 0,
+    y: 20,
+    duration: 0.6,
+    stagger: 0.1,
+    ease: 'power3.out',
+    clearProps: 'transform',
+    scrollTrigger: { trigger: '.map-grid', start: 'top 88%', once: true },
+  });
 })();

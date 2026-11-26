@@ -18,11 +18,11 @@
   <meta property="og:description" content="Большой выбор авто в наличии на ул. Дачная, 359. Звоните +7 904 505 85 55 или пишите в Telegram @Serega_555_61." />
   <meta property="og:image" content="images/car-02.jpg" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Cpath d='M14 38l6-12h24l6 12v10h-6v-4H20v4h-6V38zm8-8l-3 6h26l-3-6H22z' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23166534'/%3E%3Cpath d='M14 38l6-12h24l6 12v10h-6v-4H20v4h-6V38zm8-8l-3 6h26l-3-6H22z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 
@@ -53,95 +53,158 @@
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <!-- Верхняя строка адреса и режима работы -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>г. Шахты, ул. Дачная, 359 · Ежедневно 09:00–20:00</span>
+      <span>Выкуп · Обмен (Trade-In) · Автокредит</span>
+    </div>
+  </div>
 
-  <!-- Шапка -->
+  <!-- Основная шапка -->
   <header class="header">
     <nav class="nav container" aria-label="Основная навигация">
       <a href="#hero" class="logo" aria-label="АВТО ТОЧКА — на главную">
-        <svg class="logo__mark" viewBox="0 0 44 44" width="38" height="38" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="42" height="42" rx="11" fill="#12151C" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.4" />
-          <path d="M10 26l4-8.5h16l4 8.5v6h-3.5v-2.5h-17V32H10v-6z" fill="#F3F4F6" />
-          <path d="M15.5 20.5l-1.8 3.5h16.6l-1.8-3.5h-13z" fill="#0B0D12" />
-          <circle cx="15" cy="26.8" r="1.7" fill="#D4AF37" />
-          <circle cx="29" cy="26.8" r="1.7" fill="#D4AF37" />
-        </svg>
+        <span class="logo__badge" aria-hidden="true">АТ</span>
         <span class="logo__text">
           <strong>АВТО ТОЧКА</strong>
-          <small>ШАХТЫ · ДАЧНАЯ 359</small>
+          <small>Автоплощадка в Шахтах</small>
         </span>
       </a>
 
       <ul class="nav__links">
-        <li><a href="#catalog">Каталог</a></li>
-        <li><a href="#services">Услуги</a></li>
-        <li><a href="#map">Контакты</a></li>
+        <li><a href="#catalog">Авто в наличии</a></li>
+        <li><a href="#services">Выкуп и кредит</a></li>
+        <li><a href="#map">Как добраться</a></li>
       </ul>
 
       <div class="nav__right">
-        <a href="tel:+79045058555" class="nav__phone">+7 904 505 85 55</a>
-        <a href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm magnetic">Telegram</a>
+        <a href="tel:+79045058555" class="nav__phone">+7 (904) 505-85-55</a>
+        <a href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Написать в Telegram</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Первый экран с motion-графикой на фоне (только на ПК) -->
     <section id="hero" class="hero">
-      <div class="hero__bg-wrap" aria-hidden="true">
-        <img
-          src="images/car-02.jpg"
-          alt="Автоплощадка АВТО ТОЧКА в Шахтах на Дачной, 359"
-          class="hero__bg parallax-bg"
-          data-fallback="АВТО ТОЧКА · Шахты"
-        />
-        <div class="hero__scrim"></div>
+      <div class="hero__motion" aria-hidden="true">
+        <div class="motion-grid-bg"></div>
+        <svg class="motion-car" viewBox="0 0 640 360" fill="none">
+          <!-- Движущиеся линии дороги и потока -->
+          <g class="motion-lines">
+            <line class="m-line" x1="40" y1="262" x2="600" y2="262" />
+            <line class="m-dash" x1="80" y1="286" x2="210" y2="286" />
+            <line class="m-dash" x1="270" y1="286" x2="430" y2="286" />
+            <line class="m-dash" x1="480" y1="286" x2="570" y2="286" />
+            <line class="m-air" x1="90" y1="118" x2="220" y2="118" />
+            <line class="m-air" x1="130" y1="138" x2="280" y2="138" />
+          </g>
+
+          <!-- Минималистичный силуэт седана (draw-in анимация) -->
+          <path class="m-body" d="M88 228 L92 184 Q102 158 188 148 L266 106 Q326 98 412 104 L486 144 Q544 150 554 186 L556 226 L516 228" />
+          <path class="m-cabin" d="M214 146 L272 114 Q330 107 402 113 L462 146 Z" />
+          <path class="m-chassis" d="M196 228 L444 228" />
+          <path class="m-detail" d="M104 182 L148 182 M512 178 L548 178 M288 156 L396 156" />
+
+          <!-- Переднее и заднее колёса -->
+          <g class="m-wheel" transform="translate(162, 228)">
+            <circle cx="0" cy="0" r="34" class="m-tire" />
+            <circle cx="0" cy="0" r="20" class="m-rim" />
+            <g class="m-spokes">
+              <line x1="-18" y1="0" x2="18" y2="0" />
+              <line x1="0" y1="-18" x2="0" y2="18" />
+              <line x1="-13" y1="-13" x2="13" y2="13" />
+              <line x1="-13" y1="13" x2="13" y2="-13" />
+            </g>
+          </g>
+          <g class="m-wheel" transform="translate(476, 228)">
+            <circle cx="0" cy="0" r="34" class="m-tire" />
+            <circle cx="0" cy="0" r="20" class="m-rim" />
+            <g class="m-spokes">
+              <line x1="-18" y1="0" x2="18" y2="0" />
+              <line x1="0" y1="-18" x2="0" y2="18" />
+              <line x1="-13" y1="-13" x2="13" y2="13" />
+              <line x1="-13" y1="13" x2="13" y2="-13" />
+            </g>
+          </g>
+        </svg>
+        <div class="motion-hud">
+          <span class="motion-hud__item">АВТО ТОЧКА · ШАХТЫ</span>
+          <span class="motion-hud__ticker" id="motionTicker">ВЫКУП АВТО ЗА 15 МИНУТ</span>
+        </div>
       </div>
 
-      <div class="container hero__content">
-        <div class="hero__top reveal">
-          <span class="status-pill"><i class="dot"></i>Открыты ежедневно · г. Шахты</span>
-          <span class="mono">ул. Дачная, 359 · 09:00–20:00</span>
-        </div>
-
-        <h1 class="hero__title">
-          <span class="mask"><span class="word">АВТО</span></span>
-          <span class="mask"><span class="word text-gold">ТОЧКА</span></span>
-        </h1>
-        <p class="hero__sub reveal">Выкуп · Обмен · Автокредит · Продажа проверенных авто</p>
-
-        <div class="hero__trust reveal">
-          <div class="trust-item"><b>Большой выбор</b><span>на площадке</span></div>
-          <div class="trust-item"><b>15 минут</b><span>оценка и выкуп</span></div>
-          <div class="trust-item"><b>2 документа</b><span>оформление кредита</span></div>
-        </div>
-
-        <div class="hero__bottom reveal">
+      <div class="container hero__wrap">
+        <div class="hero__info">
+          <div class="hero__meta">Автоплощадка · г. Шахты, ул. Дачная, 359</div>
+          <h1 class="hero__title">Продажа, выкуп и обмен автомобилей в Шахтах</h1>
           <p class="hero__lead">
-            Осмотр автомобилей в г. Шахты на ул. Дачная, 359. На сайте показана лишь часть моделей — полный ассортимент ждёт вас на площадке.
+            Осмотр и тест-драйв на площадке ежедневно с 09:00 до 20:00. Срочный выкуп вашего авто за 15 минут, обмен с доплатой в обе стороны и оформление автокредита по двум документам.
           </p>
 
           <div class="hero__actions">
-            <a href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn--tg magnetic">Telegram</a>
-            <a href="https://wa.me/79045058555" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn--wa magnetic">WhatsApp</a>
-            <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn--max magnetic">MAX</a>
-            <a href="tel:+79045058555" class="btn btn--gold magnetic">+7 904 505 85 55</a>
+            <a href="tel:+79045058555" class="btn btn--primary">
+              <span class="emblem emblem--tel" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              Позвонить +7 904 505 85 55
+            </a>
+            <a href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+              <span class="emblem emblem--tg" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.6-1.2z"/></svg>
+              </span>
+              Telegram
+            </a>
+            <a href="https://wa.me/79045058555" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+              <span class="emblem emblem--wa" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.8z"/><path d="M9.4 8.7c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2z"/></svg>
+              </span>
+              WhatsApp
+            </a>
+            <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+              <span class="emblem emblem--max" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.1A9 9 0 1 0 12 3z"/><path d="M8 15V9l4 4 4-4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              MAX
+            </a>
           </div>
+
+          <!-- Мобильная кинетическая полоса (только на телефонах) -->
+          <div class="mob-motion-bar" aria-hidden="true">
+            <span class="mob-motion-bar__track"><i class="mob-motion-bar__runner"></i></span>
+            <span class="mob-motion-bar__label" id="mobMotionTicker">ВЫКУП · ОБМЕН · АВТОКРЕДИТ</span>
+          </div>
+
+          <dl class="hero__facts">
+            <div>
+              <dt>Выкуп за 15 минут</dt>
+              <dd>Деньги сразу наличными или на карту</dd>
+            </div>
+            <div>
+              <dt>Кредит по 2 документам</dt>
+              <dd>Одобрение в день обращения</dd>
+            </div>
+            <div>
+              <dt>Обмен Trade-In</dt>
+              <dd>Примем ваш авто в счёт оплаты</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- Библиотека машин -->
+    <!-- Каталог автомобилей -->
     <section id="catalog" class="section">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head">
           <div>
-            <span class="eyebrow">Избранные предложения</span>
-            <h2 class="section-title">Библиотека автомобилей</h2>
+            <h2 class="section-title">Автомобили в наличии</h2>
+            <p class="section-note">На странице показана часть моделей. Полный выбор автомобилей — на площадке по адресу ул. Дачная, 359.</p>
           </div>
-          <p class="section-note">Это лишь часть автомобилей — ещё больше моделей в наличии на площадке по адресу ул. Дачная, 359.</p>
         </div>
 
-        <div class="toolbar reveal">
+        <div class="toolbar">
           <div class="pills" id="carFilters">
             <button type="button" class="pill is-active" data-filter="all">Все авто</button>
             <button type="button" class="pill" data-filter="crossover">Кроссоверы</button>
@@ -152,7 +215,7 @@
         </div>
 
         <div class="cars-grid">
-          <article class="car-card reveal" data-cat="sedan">
+          <article class="car-card" data-cat="sedan">
             <div class="car-card__img">
               <span class="car-card__badge">Седан</span>
               <img src="images/car-01.jpg" alt="Volkswagen Polo белый" data-fallback="Volkswagen Polo" loading="lazy" />
@@ -160,23 +223,23 @@
             <div class="car-card__body">
               <h3>Volkswagen Polo</h3>
               <p>Белый седан · Экономичный, ухоженный, готов к осмотру</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="sedan">
+          <article class="car-card" data-cat="sedan">
             <div class="car-card__img">
-              <span class="car-card__badge">Бизнес</span>
+              <span class="car-card__badge">Седан</span>
               <img src="images/car-02.jpg" alt="BMW 5 Series белый" data-fallback="BMW 5 Series" loading="lazy" />
             </div>
             <div class="car-card__body">
               <h3>BMW 5 Series</h3>
               <p>Белый седан · Выразительный силуэт и высокий уровень комфорта</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="crossover">
+          <article class="car-card" data-cat="crossover">
             <div class="car-card__img">
               <span class="car-card__badge">Кроссовер</span>
               <img src="images/car-03.jpg" alt="SsangYong Actyon серый" data-fallback="SsangYong Actyon" loading="lazy" />
@@ -184,11 +247,11 @@
             <div class="car-card__body">
               <h3>SsangYong Actyon</h3>
               <p>Серый кроссовер · Высокий клиренс, просторный салон</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="crossover">
+          <article class="car-card" data-cat="crossover">
             <div class="car-card__img">
               <span class="car-card__badge">Кроссовер</span>
               <img src="images/car-04.jpg" alt="Chevrolet Captiva бордовый" data-fallback="Chevrolet Captiva" loading="lazy" />
@@ -196,11 +259,11 @@
             <div class="car-card__body">
               <h3>Chevrolet Captiva</h3>
               <p>Бордовый кроссовер · Вместительный семейный автомобиль</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="crossover">
+          <article class="car-card" data-cat="crossover">
             <div class="car-card__img">
               <span class="car-card__badge">Кроссовер</span>
               <img src="images/car-05.jpg" alt="Volkswagen Tiguan серебристый" data-fallback="VW Tiguan" loading="lazy" />
@@ -208,11 +271,11 @@
             <div class="car-card__body">
               <h3>Volkswagen Tiguan</h3>
               <p>Серебристый · Немецкая надёжность и уверенность на дороге</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="other">
+          <article class="car-card" data-cat="other">
             <div class="car-card__img">
               <span class="car-card__badge">Минивэн</span>
               <img src="images/car-06.jpg" alt="Toyota Verso белый" data-fallback="Toyota Verso" loading="lazy" />
@@ -220,11 +283,11 @@
             <div class="car-card__body">
               <h3>Toyota Verso</h3>
               <p>Белый компактвэн · Идеальный вариант для семьи и поездок</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="crossover">
+          <article class="car-card" data-cat="crossover">
             <div class="car-card__img">
               <span class="car-card__badge">Кроссовер</span>
               <img src="images/car-07.jpg" alt="Kia Sportage серебристый" data-fallback="Kia Sportage" loading="lazy" />
@@ -232,23 +295,23 @@
             <div class="car-card__body">
               <h3>Kia Sportage</h3>
               <p>Серебристый кроссовер · Современный дизайн и богатое оснащение</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="crossover">
+          <article class="car-card" data-cat="crossover">
             <div class="car-card__img">
-              <span class="car-card__badge">Премиум</span>
+              <span class="car-card__badge">Кроссовер</span>
               <img src="images/car-08.jpg" alt="BMW X3 белый" data-fallback="BMW X3" loading="lazy" />
             </div>
             <div class="car-card__body">
               <h3>BMW X3</h3>
               <p>Белый кроссовер · Динамичный характер и премиальный комфорт</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="crossover">
+          <article class="car-card" data-cat="crossover">
             <div class="car-card__img">
               <span class="car-card__badge">Кроссовер</span>
               <img src="images/car-09.jpg" alt="Nissan Qashqai чёрный" data-fallback="Nissan Qashqai" loading="lazy" />
@@ -256,11 +319,11 @@
             <div class="car-card__body">
               <h3>Nissan Qashqai</h3>
               <p>Чёрный кроссовер · Ухоженный кузов, удобный городской размер</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="sedan">
+          <article class="car-card" data-cat="sedan">
             <div class="car-card__img">
               <span class="car-card__badge">Седан</span>
               <img src="images/car-10.jpg" alt="Lifan Solano бордовый" data-fallback="Lifan Solano" loading="lazy" />
@@ -268,11 +331,11 @@
             <div class="car-card__body">
               <h3>Lifan Solano</h3>
               <p>Бордовый седан · Доступный и практичный автомобиль на каждый день</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="crossover">
+          <article class="car-card" data-cat="crossover">
             <div class="car-card__img">
               <span class="car-card__badge">Кроссовер</span>
               <img src="images/car-11.jpg" alt="Volkswagen Tiguan синий" data-fallback="VW Tiguan Blue" loading="lazy" />
@@ -280,11 +343,11 @@
             <div class="car-card__body">
               <h3>Volkswagen Tiguan</h3>
               <p>Синий металлик · Отличная обзорность, комфортная посадка</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
 
-          <article class="car-card reveal" data-cat="other">
+          <article class="car-card" data-cat="other">
             <div class="car-card__img">
               <span class="car-card__badge">Купе</span>
               <img src="images/car-12.jpg" alt="Opel Astra GTC белый" data-fallback="Opel Astra GTC" loading="lazy" />
@@ -292,7 +355,7 @@
             <div class="car-card__body">
               <h3>Opel Astra GTC</h3>
               <p>Белое 3-дверное купе · Спортивный силуэт и яркий стиль</p>
-              <div class="car-card__foot"><span>Кредит / Обмен</span><span>Подробнее →</span></div>
+              <div class="car-card__foot"><span>Кредит / Обмен</span><span class="car-card__more">Подробнее</span></div>
             </div>
           </article>
         </div>
@@ -300,24 +363,29 @@
     </section>
 
     <!-- Услуги -->
-    <section id="services" class="section section--dark">
+    <section id="services" class="section section--alt">
       <div class="container">
-        <span class="eyebrow reveal">Условия сделки</span>
-        <h2 class="section-title reveal" style="margin-bottom: 32px;">Выкуп, обмен и автокредит</h2>
+        <h2 class="section-title" style="margin-bottom: 24px;">Условия покупки и выкупа</h2>
 
         <div class="features-grid">
-          <article class="feature-card reveal">
-            <span class="feature-card__num">01 / ВЫКУП</span>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
             <h3>Срочный выкуп авто</h3>
             <p>Оценим ваш автомобиль за 15 минут и выплатим деньги сразу наличными или переводом на карту.</p>
           </article>
-          <article class="feature-card reveal">
-            <span class="feature-card__num">02 / ОБМЕН</span>
-            <h3>Trade-In</h3>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
+            </div>
+            <h3>Обмен (Trade-In)</h3>
             <p>Примем ваш автомобиль в счёт оплаты любого авто с нашей площадки с доплатой в обе стороны.</p>
           </article>
-          <article class="feature-card reveal">
-            <span class="feature-card__num">03 / КРЕДИТ</span>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+            </div>
             <h3>Автокредит на месте</h3>
             <p>Оформление по двум документам с одобрением в день обращения без лишних справок.</p>
           </article>
@@ -328,7 +396,7 @@
     <!-- Карта и контакты -->
     <section id="map" class="section">
       <div class="container map-grid">
-        <div class="map-frame reveal">
+        <div class="map-frame">
           <iframe
             title="АВТО ТОЧКА на карте: Шахты, ул. Дачная, 359"
             src="https://yandex.ru/map-widget/v1/?ll=40.133160%2C47.711908&z=17&pt=40.133160,47.711908,pm2gnm"
@@ -337,27 +405,46 @@
           </iframe>
         </div>
 
-        <div id="messengers" class="contact-card reveal">
-          <span class="eyebrow">Контакты и связь</span>
-          <h2 class="section-title" style="margin-bottom: 12px;">г. Шахты, ул. Дачная, 359</h2>
-          <p style="color: var(--muted); margin-bottom: 24px;">Приезжайте на осмотр или напишите прямо сейчас — ответим по цене, пробегу и условиям кредита.</p>
+        <div id="messengers" class="contact-card">
+          <h2 class="section-title" style="margin-bottom: 10px;">г. Шахты, ул. Дачная, 359</h2>
+          <p class="contact-card__sub">Приезжайте на осмотр или напишите — подскажем актуальную цену, пробег и условия кредита.</p>
 
           <div class="messenger-grid">
-            <a href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="social-tile social-tile--tg magnetic">
-              <strong>Telegram</strong>
-              <span>@Serega_555_61</span>
+            <a href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span class="emblem emblem--tg emblem--lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.6-1.2z"/></svg>
+              </span>
+              <div>
+                <strong>Telegram</strong>
+                <span>@Serega_555_61</span>
+              </div>
             </a>
-            <a href="https://wa.me/79045058555" target="_blank" rel="noopener noreferrer" class="social-tile social-tile--wa magnetic">
-              <strong>WhatsApp</strong>
-              <span>+7 904 505 85 55</span>
+            <a href="https://wa.me/79045058555" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span class="emblem emblem--wa emblem--lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.8z"/><path d="M9.4 8.7c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2z"/></svg>
+              </span>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>+7 904 505 85 55</span>
+              </div>
             </a>
-            <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="social-tile social-tile--max magnetic">
-              <strong>MAX</strong>
-              <span>Написать в MAX</span>
+            <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span class="emblem emblem--max emblem--lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.1A9 9 0 1 0 12 3z"/><path d="M8 15V9l4 4 4-4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <strong>MAX</strong>
+                <span>Написать в MAX</span>
+              </div>
             </a>
-            <a href="tel:+79045058555" class="social-tile social-tile--tel magnetic">
-              <strong>Позвонить</strong>
-              <span>+7 904 505 85 55</span>
+            <a href="tel:+79045058555" class="social-tile">
+              <span class="emblem emblem--tel emblem--lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <strong>Позвонить</strong>
+                <span>+7 904 505 85 55</span>
+              </div>
             </a>
           </div>
 
@@ -365,36 +452,35 @@
             href="https://yandex.ru/maps/11053/shakhty/house/dachnaya_ulitsa_359/YEkYdwRiQUEBQFptfXtwcH9iYg==/?azimuth=3.0965521779019896&ll=40.133160%2C47.711908&tilt=0.3100364906817223&z=18.03"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn--gold magnetic"
-            style="width: 100%; margin-top: 18px;"
+            class="btn btn--primary"
+            style="width: 100%; margin-top: 16px;"
           >
-            Построить маршрут в Яндекс Картах ↗
+            Открыть маршрут в Яндекс Картах
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Плавающее нижнее меню на телефоне -->
+  <!-- Нижнее меню на телефоне -->
   <nav class="mob-nav" id="mobNav" aria-label="Мобильная навигация">
-    <span class="mob-nav__progress" id="mobNavProgress" aria-hidden="true"></span>
     <div class="mob-nav__list">
       <span class="mob-nav__pill" id="mobNavPill" aria-hidden="true"></span>
-      <a class="mob-nav__item is-active" href="#hero" data-sections="hero" data-accent="#D4AF37">
+      <a class="mob-nav__item is-active" href="#hero" data-sections="hero">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-        <span>Старт</span>
+        <span>Главная</span>
       </a>
-      <a class="mob-nav__item" href="#catalog" data-sections="catalog" data-accent="#D4AF37">
+      <a class="mob-nav__item" href="#catalog" data-sections="catalog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
         <span>Авто</span>
       </a>
-      <a class="mob-nav__item" href="#services" data-sections="services" data-accent="#10B981">
+      <a class="mob-nav__item" href="#services" data-sections="services">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
         <span>Услуги</span>
       </a>
-      <a class="mob-nav__item" href="#map" data-sections="map" data-accent="#D4AF37">
+      <a class="mob-nav__item" href="#map" data-sections="map">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
-        <span>Связь</span>
+        <span>Контакты</span>
       </a>
     </div>
   </nav>
@@ -408,9 +494,9 @@
       <h3 id="carModalTitle"></h3>
       <p id="carModalDesc"></p>
       <div class="car-modal__actions">
-        <a id="carModalTg" href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn--tg">Telegram</a>
-        <a id="carModalWa" href="https://wa.me/79045058555" target="_blank" rel="noopener noreferrer" class="glass-btn glass-btn--wa">WhatsApp</a>
-        <a href="tel:+79045058555" class="btn btn--gold btn--sm">Позвонить</a>
+        <a id="carModalTg" href="https://t.me/Serega_555_61" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Telegram</a>
+        <a id="carModalWa" href="https://wa.me/79045058555" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">WhatsApp</a>
+        <a href="tel:+79045058555" class="btn btn--primary btn--sm">Позвонить</a>
         <div class="car-modal__nav">
           <button type="button" class="car-modal__arrow" id="carPrev" aria-label="Предыдущее авто">←</button>
           <button type="button" class="car-modal__arrow" id="carNext" aria-label="Следующее авто">→</button>
